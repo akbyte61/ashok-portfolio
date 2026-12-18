@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ashok | Python Full Stack Developer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+    .glass {
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .grid-bg {
+      background-image: linear-gradient(to right, rgba(255,255,255,0.025) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(255,255,255,0.025) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+    /* VS Code Blinking Cursor */
+    .cursor-blink {
+      display: inline-block;
+      width: 2.5px;
+      height: 1.15em;
+      background-color: #34d399;
+      vertical-align: middle;
+      margin-left: 2px;
+      box-shadow: 0 0 8px rgba(52, 211, 153, 0.8);
+      animation: blink 1s step-end infinite;
+    }
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+  </style>
+</head>
+<body class="bg-[#050811] text-slate-100 antialiased selection:bg-emerald-500 selection:text-slate-950 grid-bg relative overflow-x-hidden">
+
+  <!-- Top Scroll Progress Bar -->
+  <div id="scrollProgress" class="fixed top-0 left-0 h-[2px] bg-gradient-to-r from-emerald-400 to-cyan-400 z-[60] w-0 transition-all duration-75"></div>
+
+  <!-- Ambient Background Glow -->
+  <div class="fixed top-[-10%] left-[-10%] w-[450px] h-[450px] rounded-full bg-emerald-500/10 blur-[130px] pointer-events-none"></div>
+  <div class="fixed bottom-[-10%] right-[-10%] w-[450px] h-[450px] rounded-full bg-cyan-500/10 blur-[130px] pointer-events-none"></div>
+
+  <!-- Navbar -->
+  <header class="fixed top-0 w-full z-50 bg-[#050811]/80 backdrop-blur-xl border-b border-white/5">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+      <a href="#home" class="text-2xl font-extrabold tracking-tight text-white flex items-center gap-2.5">
+        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_12px_#34d399]"></span>
+        Ashok
+      </a>
+      <nav class="hidden md:flex space-x-8 text-sm font-medium text-slate-400">
+        <a href="#about" class="hover:text-white transition">About</a>
+        <a href="#skills" class="hover:text-white transition">Skills</a>
+        <a href="#projects" class="hover:text-white transition">Projects</a>
+        <a href="#code" class="hover:text-white transition">Architecture</a>
+        <a href="#contact" class="hover:text-white transition">Contact</a>
+      </nav>
+      <div class="flex items-center gap-3">
+        <a href="#" onclick="downloadResume(event)" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold rounded-full border border-white/15 text-slate-200 hover:border-emerald-400 hover:text-emerald-400 transition">
+          <i class="fa-solid fa-download"></i> Resume
+        </a>
+        <a href="#contact" class="px-5 py-2 text-sm font-semibold rounded-full bg-white text-slate-950 hover:bg-emerald-400 transition shadow-lg">
+          Hire Me
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section with Python Code Card -->
+  <section id="home" class="pt-36 pb-20 px-6 max-w-6xl mx-auto">
+    <div class="grid lg:grid-cols-12 gap-12 items-center">
+      
+      <!-- Left: Intro -->
+      <div class="lg:col-span-6">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-semibold mb-6">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          Open for Full-Stack Roles &amp; Freelance
+        </div>
+        <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight text-white leading-[1.1]">
+          I'm <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-teal-300 to-cyan-400">Ashok Kumar S</span>
+        </h1>
+        <h2 class="mt-4 text-xl sm:text-2xl font-medium text-slate-300">
+          Python Full Stack Developer
+        </h2>
+        <p class="mt-5 text-slate-400 text-base leading-relaxed">
+          Engineering scalable backends, resilient APIs, and interactive frontends. Focused on clean architecture, operational automation, and high-precision user experiences.
+        </p>
+        <div class="mt-8 flex flex-wrap gap-4">
+          <a href="#projects" class="px-6 py-3 rounded-xl bg-emerald-500 text-slate-950 font-bold hover:bg-emerald-400 transition flex items-center gap-2 shadow-[0_0_25px_rgba(16,185,129,0.25)]">
+            View Virundhu Lab <i class="fa-solid fa-arrow-right text-sm"></i>
+          </a>
+          <a href="#contact" class="px-6 py-3 rounded-xl glass text-slate-200 font-semibold hover:border-emerald-400/50 hover:text-white transition">
+            Contact Me
+          </a>
+        </div>
+        <!-- Social Links -->
+        <div class="mt-8 flex items-center gap-5 text-slate-400 text-lg">
+          <a href="https://github.com/" target="_blank" class="hover:text-emerald-400 transition" title="GitHub"><i class="fa-brands fa-github"></i></a>
+          <a href="https://linkedin.com/" target="_blank" class="hover:text-emerald-400 transition" title="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+          <a href="mailto:ashok.kiaq@gmail.com" class="hover:text-emerald-400 transition" title="Email"><i class="fa-solid fa-envelope"></i></a>
+        </div>
+      </div>
+
+      <!-- Right: Premium VS Code Python Window with Blinking Cursor -->
+      <div class="lg:col-span-6">
+        <div class="rounded-2xl overflow-hidden shadow-2xl border border-white/10 bg-[#0b1120]">
+          <div class="flex items-center justify-between px-4 py-3 bg-[#0f172a] border-b border-white/5">
+            <div class="flex items-center gap-2">
+              <span class="w-3 h-3 rounded-full bg-rose-500/80"></span>
+              <span class="w-3 h-3 rounded-full bg-amber-400/80"></span>
+              <span class="w-3 h-3 rounded-full bg-emerald-400/80"></span>
+            </div>
+            <span class="text-xs font-mono text-slate-400 flex items-center gap-2">
+              <i class="fa-brands fa-python text-emerald-400"></i> developer.py
+            </span>
+            <span class="text-[11px] font-mono text-slate-500">Ln 17, Col 25</span>
+          </div>
+          <div class="p-6 font-mono text-xs sm:text-sm leading-7 overflow-x-auto">
+<pre><code><span class="text-purple-400">class</span> <span class="text-amber-300">Developer</span>:
+    <span class="text-purple-400">def</span> <span class="text-cyan-400">__init__</span>(<span class="text-orange-300">self</span>):
+        <span class="text-orange-300">self</span>.name = <span class="text-emerald-300">"Ashok Kumar S"</span>
+        <span class="text-orange-300">self</span>.role = <span class="text-emerald-300">"Python Full Stack Developer"</span>
+        <span class="text-orange-300">self</span>.email = <span class="text-emerald-300">"ashok.kiaq@gmail.com"</span>
+        <span class="text-orange-300">self</span>.stack = [
+            <span class="text-emerald-300">"Python"</span>, <span class="text-emerald-300">"Django"</span>, <span class="text-emerald-300">"FastAPI"</span>,
+            <span class="text-emerald-300">"JavaScript"</span>, <span class="text-emerald-300">"SQL"</span>, <span class="text-emerald-300">"Tailwind"</span>
+        ]
+        <span class="text-orange-300">self</span>.completed_projects = [<span class="text-emerald-300">"Virundhu Lab"</span>]
+
+    <span class="text-purple-400">def</span> <span class="text-cyan-400">build</span>(<span class="text-orange-300">self</span>):
+        <span class="text-purple-400">return</span> <span class="text-emerald-300">"Scalable, resilient web apps."</span>
+
+<span class="text-slate-500"># Initialize profile</span>
+ashok = <span class="text-amber-300">Developer</span>()
+<span class="text-cyan-400">print</span>(ashok.<span class="text-cyan-400">build</span>())<span class="cursor-blink"></span></code></pre>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Quick Metrics Strip -->
+  <section class="py-8 px-6 max-w-6xl mx-auto">
+    <div class="glass rounded-2xl p-6 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+      <div>
+        <div class="text-2xl sm:text-3xl font-extrabold text-white">1</div>
+        <div class="text-xs font-mono text-emerald-400 mt-1">Completed Flagship App</div>
+      </div>
+      <div>
+        <div class="text-2xl sm:text-3xl font-extrabold text-white">250+</div>
+        <div class="text-xs font-mono text-slate-400 mt-1">Menu Items Engineered</div>
+      </div>
+      <div>
+        <div class="text-2xl sm:text-3xl font-extrabold text-white">2D/3D</div>
+        <div class="text-xs font-mono text-slate-400 mt-1">Interactive UI Flows</div>
+      </div>
+      <div>
+        <div class="text-2xl sm:text-3xl font-extrabold text-white">100%</div>
+        <div class="text-xs font-mono text-slate-400 mt-1">Responsive &amp; Resilient</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="py-20 px-6 border-t border-white/5">
+    <div class="max-w-6xl mx-auto grid md:grid-cols-3 gap-12">
+      <div class="md:col-span-1">
+        <span class="text-xs font-mono uppercase tracking-widest text-emerald-400">01 / Overview</span>
+        <h3 class="text-3xl font-bold text-white mt-2">About Me</h3>
+      </div>
+      <div class="md:col-span-2 text-slate-300 leading-relaxed space-y-4 text-base sm:text-lg">
+        <p>
+          I am <strong class="text-white">Ashok Kumar S</strong>, a Python Full Stack Developer passionate about building production-ready web platforms that solve real-world operational challenges.
+        </p>
+        <p class="text-slate-400">
+          From designing structured Python backends and REST APIs to crafting interactive frontends with edge-case safeguards (automatic image fallbacks, localStorage persistence, and staff-ready order workflows), I focus on writing clean, maintainable code.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills Section -->
+  <section id="skills" class="py-20 px-6 border-t border-white/5">
+    <div class="max-w-6xl mx-auto">
+      <span class="text-xs font-mono uppercase tracking-widest text-emerald-400">02 / Expertise</span>
+      <h3 class="text-3xl font-bold text-white mt-2 mb-10">Technical Stack</h3>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="glass p-6 rounded-2xl hover:border-emerald-500/40 transition group">
+          <i class="fa-brands fa-python text-3xl text-emerald-400 mb-4 group-hover:scale-110 transition"></i>
+          <h4 class="font-bold text-white mb-2">Backend</h4>
+          <p class="text-sm text-slate-400 leading-relaxed">Python, Django, Flask, FastAPI, RESTful APIs</p>
+        </div>
+        <div class="glass p-6 rounded-2xl hover:border-cyan-400/40 transition group">
+          <i class="fa-solid fa-layer-group text-3xl text-cyan-400 mb-4 group-hover:scale-110 transition"></i>
+          <h4 class="font-bold text-white mb-2">Frontend</h4>
+          <p class="text-sm text-slate-400 leading-relaxed">HTML5, CSS3, JavaScript (ES6+), Tailwind CSS, 2D/3D UI</p>
+        </div>
+        <div class="glass p-6 rounded-2xl hover:border-emerald-500/40 transition group">
+          <i class="fa-solid fa-database text-3xl text-emerald-400 mb-4 group-hover:scale-110 transition"></i>
+          <h4 class="font-bold text-white mb-2">Database</h4>
+          <p class="text-sm text-slate-400 leading-relaxed">PostgreSQL, MySQL, SQLite, LocalStorage Persistence</p>
+        </div>
+        <div class="glass p-6 rounded-2xl hover:border-cyan-400/40 transition group">
+          <i class="fa-solid fa-terminal text-3xl text-cyan-400 mb-4 group-hover:scale-110 transition"></i>
+          <h4 class="font-bold text-white mb-2">Tools</h4>
+          <p class="text-sm text-slate-400 leading-relaxed">VS Code, Git, GitHub, Postman, Chrome DevTools</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Project Section -->
+  <section id="projects" class="py-20 px-6 border-t border-white/5">
+    <div class="max-w-6xl mx-auto">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
+        <div>
+          <span class="text-xs font-mono uppercase tracking-widest text-emerald-400">03 / Portfolio</span>
+          <h3 class="text-3xl font-bold text-white mt-2">Featured Project</h3>
+        </div>
+        <span class="text-xs font-mono px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400">
+          Completed Flagship Build
+        </span>
+      </div>
+
+      <div class="glass rounded-3xl overflow-hidden shadow-2xl border border-white/10">
+        <div class="grid lg:grid-cols-12">
+          <!-- Left Highlight -->
+          <div class="lg:col-span-5 bg-gradient-to-br from-emerald-950/80 via-[#0b1120] to-[#050811] p-10 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-white/10">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-semibold mb-4">
+                Completed Project
+              </span>
+              <h4 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">Virundhu Lab</h4>
+              <p class="text-emerald-400 text-sm mt-2 font-medium">Multi-Cuisine Restaurant &amp; Operations Platform</p>
+            </div>
+            <div class="mt-10 grid grid-cols-2 gap-4">
+              <div class="p-4 rounded-xl bg-black/40 border border-white/5 text-center">
+                <div class="text-2xl font-bold text-white">250+</div>
+                <div class="text-xs text-slate-400 mt-1">Menu Dishes</div>
+              </div>
+              <div class="p-4 rounded-xl bg-black/40 border border-white/5 text-center">
+                <div class="text-2xl font-bold text-white">2D/3D</div>
+                <div class="text-xs text-slate-400 mt-1">Floor Plan</div>
+              </div>
+              <div class="p-4 rounded-xl bg-black/40 border border-white/5 text-center">
+                <div class="text-2xl font-bold text-white">4 Feeds</div>
+                <div class="text-xs text-slate-400 mt-1">Live Kitchen Cam</div>
+              </div>
+              <div class="p-4 rounded-xl bg-black/40 border border-white/5 text-center">
+                <div class="text-2xl font-bold text-white">KOT</div>
+                <div class="text-xs text-slate-400 mt-1">Queue &amp; Billing</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Details -->
+          <div class="lg:col-span-7 p-8 sm:p-10 flex flex-col justify-between">
+            <div>
+              <p class="text-slate-300 leading-relaxed mb-6">
+                An end-to-end restaurant web application engineered for real-world dining operations, combining interactive visual layouts with resilient order management and admin controls.
+              </p>
+
+              <ul class="space-y-3 text-sm text-slate-300 mb-8">
+                <li class="flex items-start gap-3">
+                  <i class="fa-solid fa-check text-emerald-400 mt-1"></i>
+                  <span><strong class="text-white">Dynamic Menu &amp; Admin Panel:</strong> 250+ dishes with live pricing edits, table reservations, customer support, and today's specials management.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <i class="fa-solid fa-check text-emerald-400 mt-1"></i>
+                  <span><strong class="text-white">Interactive 2D/3D Layout:</strong> Dining room floor plan toggle alongside 4 distinct live kitchen camera feeds.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <i class="fa-solid fa-check text-emerald-400 mt-1"></i>
+                  <span><strong class="text-white">KOT Queue &amp; Payments:</strong> Kitchen Order Ticket system with localStorage persistence, status filters, summary counters, QR code payments, and printable receipts.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <i class="fa-solid fa-check text-emerald-400 mt-1"></i>
+                  <span><strong class="text-white">Resilient Media Handling:</strong> Automatic backup image fallbacks, retry badges, and a batch retry toolbar with status toast notifications.</span>
+                </li>
+              </ul>
+
+              <div class="flex flex-wrap gap-2 mb-8">
+                <span class="px-3 py-1 rounded-lg bg-white/5 border border-white/10 text-xs font-mono text-emerald-300">Python</span>
+                <span class="px-3 py-1 rounded-lg bg-white/5 border border-white/10 text-xs font-mono text-slate-300">JavaScript</span>
+                <span class="px-3 py-1 rounded-lg bg-white/5 border border-white/10 text-xs font-mono text-slate-300">HTML5 / CSS3</span>
+                <span class="px-3 py-1 rounded-lg bg-white/5 border border-white/10 text-xs font-mono text-slate-300">LocalStorage</span>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-4 pt-5 border-t border-white/10">
+              <a href="https://github.com/" target="_blank" class="px-5 py-2.5 rounded-xl bg-white text-slate-950 font-bold text-sm hover:bg-emerald-400 transition flex items-center gap-2">
+                <i class="fa-brands fa-github"></i> Source Code
+              </a>
+              <a href="#contact" class="px-5 py-2.5 rounded-xl bg-white/5 border border-white/10 text-white font-semibold text-sm hover:bg-white/10 transition flex items-center gap-2">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i> Request Live Demo
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Python Architecture Snippet Section with Blinking Cursor -->
+  <section id="code" class="py-20 px-6 border-t border-white/5">
+    <div class="max-w-6xl mx-auto">
+      <span class="text-xs font-mono uppercase tracking-widest text-emerald-400">04 / Backend Logic</span>
+      <h3 class="text-3xl font-bold text-white mt-2 mb-3">Python API Architecture Sample</h3>
+      <p class="text-slate-400 text-sm mb-8 max-w-2xl">
+        Sample FastAPI endpoint demonstrating clean validation and structured responses for managing Kitchen Order Tickets (KOT).
+      </p>
+
+      <div class="rounded-2xl overflow-hidden border border-white/10 bg-[#0b1120] shadow-2xl">
+        <div class="flex items-center justify-between px-5 py-3 bg-[#0f172a] border-b border-white/5">
+          <span class="text-xs font-mono text-slate-300 flex items-center gap-2">
+            <i class="fa-brands fa-python text-emerald-400"></i> api/kot_service.py
+          </span>
+          <button onclick="copyCode()" id="copyCodeBtn" class="text-xs font-mono px-3 py-1 rounded-md bg-white/5 hover:bg-white/10 text-slate-300 transition">
+            <i class="fa-regular fa-copy mr-1"></i> Copy
+          </button>
+        </div>
+        <div class="p-6 font-mono text-xs sm:text-sm leading-7 overflow-x-auto" id="pythonSnippet">
+<pre><code><span class="text-purple-400">from</span> fastapi <span class="text-purple-400">import</span> FastAPI, HTTPException
+<span class="text-purple-400">from</span> pydantic <span class="text-purple-400">import</span> BaseModel, Field
+<span class="text-purple-400">from</span> datetime <span class="text-purple-400">import</span> datetime
+
+app = <span class="text-amber-300">FastAPI</span>(title=<span class="text-emerald-300">"Virundhu Lab KOT API"</span>)
+
+<span class="text-purple-400">class</span> <span class="text-amber-300">OrderTicket</span>(BaseModel):
+    table_no: <span class="text-cyan-400">int</span> = <span class="text-amber-300">Field</span>(..., gt=<span class="text-orange-300">0</span>)
+    items: <span class="text-cyan-400">list</span>[<span class="text-cyan-400">str</span>]
+    status: <span class="text-cyan-400">str</span> = <span class="text-emerald-300">"PREPARING"</span>
+
+kot_queue: <span class="text-cyan-400">list</span>[<span class="text-cyan-400">dict</span>] = []
+
+<span class="text-cyan-400">@app.post</span>(<span class="text-emerald-300">"/api/v1/kot"</span>, status_code=<span class="text-orange-300">201</span>)
+<span class="text-purple-400">async def</span> <span class="text-cyan-400">create_kot</span>(ticket: <span class="text-amber-300">OrderTicket</span>):
+    <span class="text-purple-400">if not</span> ticket.items:
+        <span class="text-purple-400">raise</span> <span class="text-amber-300">HTTPException</span>(status_code=<span class="text-orange-300">400</span>, detail=<span class="text-emerald-300">"Order items cannot be empty"</span>)
+
+    record = {
+        <span class="text-emerald-300">"kot_id"</span>: <span class="text-emerald-300">f"VL-</span>{<span class="text-cyan-400">len</span>(kot_queue) + <span class="text-orange-300">101</span>}<span class="text-emerald-300">"</span>,
+        <span class="text-emerald-300">"timestamp"</span>: datetime.utcnow().isoformat(),
+        **ticket.model_dump(),
+    }
+    kot_queue.append(record)
+    <span class="text-purple-400">return</span> {<span class="text-emerald-300">"message"</span>: <span class="text-emerald-300">"KOT pushed to kitchen"</span>, <span class="text-emerald-300">"data"</span>: record}<span class="cursor-blink"></span></code></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section with Interactive Form -->
+  <section id="contact" class="py-24 px-6 border-t border-white/5">
+    <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-12 items-start">
+      <div>
+        <span class="text-xs font-mono uppercase tracking-widest text-emerald-400">05 / Connect</span>
+        <h3 class="text-3xl sm:text-4xl font-extrabold text-white mt-2">Let's Build Something Exceptional</h3>
+        <p class="mt-4 text-slate-400 text-base leading-relaxed">
+          Open to Python Full Stack roles, freelance builds, and technical collaborations. Send a message directly or reach out via email.
+        </p>
+
+        <div class="mt-8 space-y-4">
+          <div class="flex items-center gap-3">
+            <a href="mailto:ashok.kiaq@gmail.com" class="px-5 py-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 font-semibold text-sm hover:bg-emerald-500/20 transition flex items-center gap-2.5">
+              <i class="fa-solid fa-envelope"></i> ashok.kiaq@gmail.com
+            </a>
+            <button onclick="copyEmail()" id="copyBtn" class="px-4 py-3 rounded-xl glass text-slate-200 text-sm font-medium hover:border-emerald-400/50 transition">
+              <i class="fa-regular fa-copy"></i>
+            </button>
+          </div>
+          <p class="text-xs text-slate-500 flex items-center gap-2">
+            <i class="fa-solid fa-location-dot text-emerald-400"></i> Tamil Nadu, India
+          </p>
+        </div>
+      </div>
+
+      <!-- Contact Form -->
+      <form onsubmit="handleFormSubmit(event)" class="glass p-6 sm:p-8 rounded-2xl space-y-4">
+        <div>
+          <label class="block text-xs font-mono text-slate-400 mb-1.5">Your Name</label>
+          <input type="text" required placeholder="John Doe" class="w-full px-4 py-2.5 rounded-xl bg-slate-950/70 border border-white/10 text-white text-sm focus:outline-none focus:border-emerald-400 transition">
+        </div>
+        <div>
+          <label class="block text-xs font-mono text-slate-400 mb-1.5">Email Address</label>
+          <input type="email" required placeholder="john@company.com" class="w-full px-4 py-2.5 rounded-xl bg-slate-950/70 border border-white/10 text-white text-sm focus:outline-none focus:border-emerald-400 transition">
+        </div>
+        <div>
+          <label class="block text-xs font-mono text-slate-400 mb-1.5">Message</label>
+          <textarea rows="3" required placeholder="Hi Ashok, I'd like to discuss a project..." class="w-full px-4 py-2.5 rounded-xl bg-slate-950/70 border border-white/10 text-white text-sm focus:outline-none focus:border-emerald-400 transition resize-none"></textarea>
+        </div>
+        <button type="submit" class="w-full py-3 rounded-xl bg-emerald-500 text-slate-950 font-bold text-sm hover:bg-emerald-400 transition shadow-[0_0_20px_rgba(16,185,129,0.2)]">
+          Send Message <i class="fa-solid fa-paper-plane ml-1.5"></i>
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 right-6 px-5 py-3 rounded-xl bg-emerald-500 text-slate-950 font-semibold text-sm shadow-2xl transform translate-y-24 opacity-0 transition-all duration-300 z-50 flex items-center gap-2">
+    <i class="fa-solid fa-circle-check"></i> <span id="toastMsg">Done!</span>
+  </div>
+
+  <!-- Back to Top Button -->
+  <a href="#home" id="backToTop" class="fixed bottom-6 left-6 w-10 h-10 rounded-full glass text-emerald-400 flex items-center justify-center opacity-0 pointer-events-none transition-all duration-300 hover:border-emerald-400">
+    <i class="fa-solid fa-arrow-up text-sm"></i>
+  </a>
+
+  <!-- Footer -->
+  <footer class="py-8 px-6 border-t border-white/5 text-center text-sm text-slate-500">
+    <p>&copy; <span id="year"></span> Ashok Kumar S. Crafted with precision.</p>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Scroll Progress & Back to Top
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = (scrollTop / docHeight) * 100;
+      document.getElementById('scrollProgress').style.width = progress + '%';
+
+      const btn = document.getElementById('backToTop');
+      if (scrollTop > 400) {
+        btn.classList.remove('opacity-0', 'pointer-events-none');
+      } else {
+        btn.classList.add('opacity-0', 'pointer-events-none');
+      }
+    });
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMsg').textContent = msg;
+      toast.classList.remove('translate-y-24', 'opacity-0');
+      setTimeout(() => {
+        toast.classList.add('translate-y-24', 'opacity-0');
+      }, 2800);
+    }
+
+    function copyEmail() {
+      navigator.clipboard.writeText('ashok.kiaq@gmail.com').then(() => {
+        showToast('Email copied to clipboard!');
+      });
+    }
+
+    function copyCode() {
+      const code = document.getElementById('pythonSnippet').innerText;
+      navigator.clipboard.writeText(code).then(() => {
+        showToast('Python snippet copied!');
+      });
+    }
+
+    function downloadResume(e) {
+      e.preventDefault();
+      showToast('Add your Resume PDF link in the href!');
+    }
+
+    function handleFormSubmit(e) {
+      e.preventDefault();
+      e.target.reset();
+      showToast('Message sent! Ashok will reply soon.');
+    }
+  </script>
+</body>
+</html>
